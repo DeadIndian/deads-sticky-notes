@@ -1,0 +1,28 @@
+version = 1
+SPDX-PackageName = "deads-sticky-notes"
+SPDX-PackageSupplier = "Dead Indian <gollabharath2007@gmail.com>"
+SPDX-PackageDownloadLocation = "https://github.com/DeadIndian/deads-sticky-notes"
+
+# Files that carry no header of their own: prose, project metadata, placeholders.
+[[annotations]]
+path = [
+    "README.md",
+    "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
+    "docs/**",
+    "assets/**",
+    ".gitignore",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Dead Indian <gollabharath2007@gmail.com>"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# Rewritten from the upstream applet's metadata, which JSON cannot carry a header for.
+[[annotations]]
+path = "src/metadata.json"
+precedence = "aggregate"
+SPDX-FileCopyrightText = [
+    "KDE Plasma Sticky Notes contributors",
+    "2026 Dead Indian <gollabharath2007@gmail.com>",
+]
+SPDX-License-Identifier = "GPL-3.0-or-later"

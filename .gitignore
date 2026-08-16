@@ -1,0 +1,13 @@
+# Build output
+build/
+*.plasmoid
+
+# Provided by ECM's KDEClangFormat at configure time
+.clang-format
+
+# Editor / tooling
+.cache/
+compile_commands.json
+*.kdev4
+.idea/
+.vscode/

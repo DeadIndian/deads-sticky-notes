@@ -1,0 +1,36 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "gollabharath2007@gmail.com",
+                "Name": "Dead Indian"
+            },
+            {
+                "Email": "bettio@kde.org, lukas.krop@gmail.com",
+                "Name": "Davide Bettio, Lukas Kropatschek"
+            },
+            {
+                "Email": "davidedmundson@kde.org",
+                "Name": "David Edmundson"
+            },
+            {
+                "Email": "kde@privat.broulik.de",
+                "Name": "Kai Uwe Broulik"
+            }
+        ],
+        "BugReportUrl": "https://github.com/DeadIndian/deads-sticky-notes/issues",
+        "Category": "Utilities",
+        "Description": "Desktop sticky note that can fade out of sight and take any color",
+        "Icon": "knotes",
+        "Id": "io.github.deadindian.stickynotes",
+        "License": "GPL-3.0",
+        "Name": "Dead's Sticky Notes",
+        "Version": "1.0.0",
+        "Website": "https://github.com/DeadIndian/deads-sticky-notes"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-DropMimeTypes": [
+        "text/plain",
+        "text/richtext"
+    ]
+}

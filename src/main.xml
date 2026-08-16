@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    SPDX-FileCopyrightText: KDE Plasma Sticky Notes contributors
+    SPDX-FileCopyrightText: 2026 Dead Indian <gollabharath2007@gmail.com>
+
+    SPDX-License-Identifier: GPL-2.0-or-later
+-->
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd" >
+  <kcfgfile name=""/>
+
+  <group name="General">
+
+    <entry name="color" type="String">
+      <default>yellow</default>
+    </entry>
+
+    <!-- Background color used when "color" is "custom", as #AARRGGBB -->
+    <entry name="customColor" type="String">
+      <default>#ffffeb3b</default>
+    </entry>
+
+    <!-- Custom color only: draw a plain rectangle instead of the tinted note SVG -->
+    <entry name="flatBackground" type="Bool">
+      <default>false</default>
+    </entry>
+
+    <!-- Explicit text color, empty means pick one automatically from the background -->
+    <entry name="textColor" type="String">
+      <default></default>
+    </entry>
+
+    <!-- Strength of the contrast outline behind the text, 0 disables it -->
+    <entry name="outlineStrength" type="Int">
+      <default>0</default>
+    </entry>
+
+    <entry name="fontSize" type="int">
+    </entry>
+
+    <entry name="noteId" type="String">
+      <default></default>
+    </entry>
+
+    <entry name="scrollX" type="Double">
+      <default>0</default>
+    </entry>
+
+    <entry name="scrollY" type="Double">
+      <default>0</default>
+    </entry>
+
+    <entry name="cursorPosition" type="Int">
+      <default>-1</default>
+    </entry>
+
+    <entry name="pinOpen" type="Bool">
+      <default>false</default>
+    </entry>
+
+    <!-- Offer the auto-hide button in the note's toolbar -->
+    <entry name="autoHideEnabled" type="Bool">
+      <default>false</default>
+    </entry>
+
+    <!-- State of that button: fade the note out while it is not in use -->
+    <entry name="autoHide" type="Bool">
+      <default>false</default>
+    </entry>
+
+  </group>
+</kcfg>
