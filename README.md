@@ -215,6 +215,7 @@ in [`docs/`](docs/):
 
 - [Custom colors, text color and contrast outline](docs/design-custom-colors.md)
 - [Auto-hide ("ghost") mode](docs/design-auto-hide.md)
+- [How releases are cut, and why the KDE Store cannot host this widget](docs/publishing.md)
 
 Both features were written against upstream and are intended to be proposed
 there as well; this repository exists so they are usable on a stock Plasma

@@ -1,0 +1,84 @@
+# SPDX-FileCopyrightText: 2026 Dead Indian <gollabharath2007@gmail.com>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-latest
+    # Arch tracks Qt/KF6/Plasma close enough to head to satisfy the floors in
+    # CMakeLists.txt; the ubuntu-latest images do not.
+    container: archlinux:base-devel
+    steps:
+      - name: Install dependencies
+        run: |
+          pacman -Syu --noconfirm --needed \
+            cmake git extra-cmake-modules \
+            qt6-base qt6-declarative \
+            kcoreaddons ki18n kio ksvg libplasma
+
+      - uses: actions/checkout@v5
+
+      - name: Check the two version numbers agree
+        run: |
+          cmake_version=$(sed -n 's/^set(PROJECT_VERSION "\(.*\)")$/\1/p' CMakeLists.txt)
+          json_version=$(sed -n 's/.*"Version": "\(.*\)".*/\1/p' src/metadata.json)
+          echo "CMakeLists.txt: $cmake_version   metadata.json: $json_version"
+          test -n "$cmake_version"
+          test "$cmake_version" = "$json_version"
+
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+
+      - name: Build
+        run: cmake --build build --parallel
+
+      - name: Test
+        # The QML tests are headless; no X or Wayland session on the runner.
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: ctest --test-dir build --output-on-failure
+
+  release:
+    name: Release on version bump
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      # A source tarball, not a .plasmoid: this applet has a compiled C++ plugin,
+      # and a .plasmoid can only carry QML, so a packaged one would install and
+      # then fail to load. See docs/publishing.md.
+      - name: Tag and publish if PROJECT_VERSION is new
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          version=$(sed -n 's/^set(PROJECT_VERSION "\(.*\)")$/\1/p' CMakeLists.txt)
+          test -n "$version"
+
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "v$version is already released; nothing to do."
+            exit 0
+          fi
+
+          tarball="deads-sticky-notes-$version.tar.gz"
+          git archive --format=tar.gz --prefix="deads-sticky-notes-$version/" \
+            -o "$tarball" HEAD
+
+          gh release create "v$version" "$tarball" \
+            --target "$GITHUB_SHA" \
+            --title "v$version" \
+            --generate-notes
